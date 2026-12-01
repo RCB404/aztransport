@@ -105,3 +105,30 @@ header .phone-links { display: none; }
   header .phone-links hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid #ccd9e7; }
   .booking input[type="date"] { appearance: none; max-width: 100%; min-height: 46px; }
 }
+
+/* Culori și stări interactive pentru componentele existente. */
+:root {
+  --ink: #0f243d;
+  --blue: #193b60;
+  --orange: #f97316;
+  --green: #087a43;
+}
+body { color: var(--ink); }
+.hero, .route-intro { background: linear-gradient(115deg, var(--ink), var(--blue)); }
+.ticket { box-shadow: 0 16px 38px #03142655; }
+.ticketroute .city:hover, .ticketroute .city:focus-visible { text-decoration-thickness: 2px; }
+.light, .story { background: #f4f7fa; }
+.booking form { background: white; border-color: #cbd6e1; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cities .city:hover, .cities .city:focus-visible { background: #eef4fa; color: var(--ink); border-color: var(--blue); }
+.quick-contact [data-channel="call"], .actions [data-channel="call"] { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+.quick-contact [data-channel="whatsapp"], .actions [data-channel="whatsapp"] { background: white; color: var(--green); border-color: var(--green); }
+.parcel-quote { background: var(--green); color: white; }
+.use-town { display: block; min-height: 44px; margin: 4px 0 12px; padding: 8px 0; border: 0; background: transparent; color: var(--blue); text-decoration: underline; text-underline-offset: .22em; font: inherit; font-weight: 650; cursor: pointer; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn, .quick-contact a, .cities .city { transition: transform .16s ease, box-shadow .16s ease; }
+  .btn:hover, .quick-contact a:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #0f243d24; }
+}
+@media (max-width: 480px) {
+  .quick-contact a { padding-inline: 9px; gap: 5px; font-size: .875rem; }
+}

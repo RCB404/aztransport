@@ -11,6 +11,25 @@ for (const link of document.querySelectorAll("[data-channel]")) {
 
 const cityDialog = document.querySelector("#city-contact");
 if (cityDialog) {
+  const useTown = cityDialog.querySelector(".use-town");
+  useTown.addEventListener("click", () => {
+    const direction = document.getElementById("sens");
+    if (!document.getElementById(useTown.dataset.field)) {
+      const url = new URL(document.querySelector("header .navcta").href);
+      url.searchParams.set("localitate", useTown.dataset.town);
+      url.searchParams.set("camp", useTown.dataset.field);
+      url.searchParams.set("ruta", useTown.dataset.route);
+      location.assign(url.href);
+      return;
+    }
+    direction.value = useTown.dataset.route;
+    direction.dispatchEvent(new Event("change", { bubbles: true }));
+    const field = document.getElementById(useTown.dataset.field);
+    field.value = useTown.dataset.town;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    cityDialog.close();
+    field.focus();
+  });
   document.addEventListener("click", (event) => {
     const city = event.target.closest("[data-town]");
     if (!city) return;
@@ -25,6 +44,9 @@ if (cityDialog) {
           ? nation + " → România"
           : "România → " + nation;
     const departure = route.startsWith(nation + " →");
+    useTown.dataset.route = route;
+    useTown.dataset.field = departure ? "start" : "end";
+    useTown.dataset.town = town;
     const detail = (departure ? "Plecare din " : "Sosire în ") + town;
     document.getElementById("city-title").textContent = town;
     document.getElementById("city-context").textContent =
@@ -112,4 +134,18 @@ if (journey) {
     const region = document.getElementById(link.hash.slice(1));
     if (region) region.open = true;
   });
+}
+
+const requestParams = new URLSearchParams(location.search);
+const townField = requestParams.get("camp");
+if (location.pathname.endsWith("/contact.html") && ["start", "end"].includes(townField) && requestParams.has("localitate")) {
+  const selector = document.getElementById("sens");
+  const route = requestParams.get("ruta") || "";
+  const returning = route.endsWith("→ România");
+  const options = Array.from(selector.options);
+  const choice = options.find(option => option.value === route)
+    || options.find(option => option.value.endsWith("→ România") === returning);
+  if (choice) selector.value = choice.value;
+  document.getElementById(townField).value = requestParams.get("localitate");
+  selector.focus();
 }
