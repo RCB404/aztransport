@@ -1,115 +1,133 @@
-// Numere internaționale cu prefixul țării, de exemplu +40 urmat de numărul național.
-const dispatchNumbers = { call: "", whatsapp: "" };
-
-for (const link of document.querySelectorAll("[data-channel]")) {
-  const channel = link.dataset.channel;
-  const number = dispatchNumbers[channel].replace(/[\s()-]/g, "");
-  if (!/^\+[1-9]\d{6,14}$/.test(number)) continue;
-  link.href =
-    channel === "call" ? "tel:" + number : "https://wa.me/" + number.slice(1);
+(() => {
+const form = document.querySelector(".booking form");
+const byId = (id) => document.getElementById(id);
+function setMinimumDate() {
+  const now = new Date();
+  byId("date").min = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
 }
-
-const cityDialog = document.querySelector("#city-contact");
-if (cityDialog) {
-  document.addEventListener("click", (event) => {
-    const city = event.target.closest("[data-town]");
-    if (!city) return;
-    const town = city.dataset.town;
-    const nation = city.dataset.nation;
-    const selected = document.getElementById("sens").value;
-    const returning = selected.endsWith("→ România");
-    const route =
-      nation === "România"
-        ? selected
-        : returning
-          ? nation + " → România"
-          : "România → " + nation;
-    const departure = route.startsWith(nation + " →");
-    const detail = (departure ? "Plecare din " : "Sosire în ") + town;
-    document.getElementById("city-title").textContent = town;
-    document.getElementById("city-context").textContent =
-      route + " · " + detail;
-    let available = 0;
-    for (const link of cityDialog.querySelectorAll("[data-channel]")) {
-      const channel = link.dataset.channel;
-      const number = dispatchNumbers[channel].replace(/[\s()-]/g, "");
-      if (/^\+[1-9]\d{6,14}$/.test(number)) {
-        available++;
-        link.href =
-          channel === "call"
-            ? "tel:" + number
-            : "https://wa.me/" +
-              number.slice(1) +
-              "?text=" +
-              encodeURIComponent(
-                "Bună ziua! Doresc o ofertă pentru " +
-                  route +
-                  ". " +
-                  detail +
-                  ".",
-              );
-      } else {
-        link.href = document.querySelector(
-          ".quick-contact [data-channel='" + channel + "']",
-        ).href;
-      }
-    }
-    document.getElementById("city-note").hidden = available === 2;
-    cityDialog.showModal();
-  });
-}
-
-const routeMenu = document.querySelector(".routes-menu");
-if (routeMenu) {
-  document.addEventListener("click", (event) => {
-    if (!routeMenu.contains(event.target)) routeMenu.open = false;
-  });
-  routeMenu.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      routeMenu.open = false;
-      routeMenu.querySelector("summary").focus();
-    }
-  });
-}
-
-const menuToggle = document.querySelector(".menu-toggle");
-if (menuToggle) {
-  const header = menuToggle.closest("header");
-  const isOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
-  function closeNavigation() {
-    menuToggle.setAttribute("aria-expanded", "false");
-    if (routeMenu) routeMenu.open = false;
+const isParcel = form.dataset.service === "colete";
+if (isParcel) {
+  const route = new URLSearchParams(location.search).get("ruta");
+  const names = {
+    romania: "România",
+    austria: "Austria",
+    germania: "Germania",
+  };
+  for (const option of byId("sens").options) {
+    const slug = option.value
+      .split(" → ")
+      .map((name) => Object.keys(names).find((key) => names[key] === name))
+      .join("-");
+    if (slug === route) option.selected = true;
   }
-  menuToggle.addEventListener("click", () => {
-    if (isOpen()) closeNavigation();
-    else menuToggle.setAttribute("aria-expanded", "true");
-  });
-  document.addEventListener("click", (event) => {
-    if (
-      isOpen() &&
-      (!header.contains(event.target) || event.target.closest("a"))
-    )
-      closeNavigation();
-  });
-  header.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen()) {
-      closeNavigation();
-      menuToggle.focus();
-    }
-  });
-  window
-    .matchMedia("(max-width:960px)")
-    .addEventListener("change", closeNavigation);
-  window.addEventListener("pageshow", closeNavigation);
-  header.classList.add("menu-ready");
 }
+setMinimumDate();
+form.addEventListener("input", () => {
+  byId("result").hidden = true;
+  byId("feedback").textContent = "";
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  setMinimumDate();
+  for (const id of isParcel
+    ? ["start", "end", "size", "contents"]
+    : ["start", "end"])
+    byId(id).value = byId(id).value.trim();
+  if (!form.reportValidity()) return;
+  const date = byId("date").value.split("-").reverse().join(".");
+  const lines = isParcel
+    ? [
+        "Solicitare transport colet",
+        "Sens: " + byId("sens").value,
+        "Ridicare: " + byId("start").value,
+        "Livrare: " + byId("end").value,
+        "Data dorită: " + date,
+        "Colete: " + byId("packages").value,
+        "Greutate totală: " + byId("weight").value + " kg",
+        "Dimensiuni (cm): " + byId("size").value,
+        "Conținut: " + byId("contents").value,
+      ]
+    : [
+        "Solicitare transport persoane",
+        "Sens: " + byId("sens").value,
+        "Plecare: " + byId("start").value,
+        "Destinație: " + byId("end").value,
+        "Data: " + date,
+        "Persoane: " + byId("people").value,
+      ];
+  lines.push("", "(Mesaj generat pe aztransport.ro — versiune de prezentare)");
+  byId("message").value = lines.join("\n");
+  byId("result").hidden = false;
+  byId("message").focus();
+  showFeedback("Mesaj pregătit. Îl poți copia.");
+});
+let feedbackTimer;
+function showFeedback(text) {
+  clearTimeout(feedbackTimer);
+  byId("feedback").textContent = text;
+  feedbackTimer = setTimeout(() => { byId("feedback").textContent = ""; }, 3200);
+}
+byId("copy").addEventListener("click", async () => {
+  clearTimeout(feedbackTimer);
+  try {
+    await navigator.clipboard.writeText(byId("message").value);
+    showFeedback("Mesaj copiat.");
+  } catch {
+    byId("message").select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch { /* Copiere manuală disponibilă. */ }
+    if (copied) showFeedback("Mesaj copiat.");
+    else byId("feedback").textContent = "Copiază textul selectat.";
+  }
+});
 
-const journey = document.querySelector(".journey");
-if (journey) {
-  journey.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link) return;
-    const region = document.getElementById(link.hash.slice(1));
-    if (region) region.open = true;
-  });
+const countryPage = document.querySelector("main[data-country]");
+if (countryPage) {
+  const selector = byId("sens");
+  const directions = document.querySelectorAll("[data-dir]");
+  const isReturn = (route) => route.endsWith("→ România");
+  let previousRoute = selector.value;
+  function applyDirection(reverse) {
+    if (isReturn(selector.value) !== reverse) {
+      const [from, to] = selector.value.split(" → ");
+      selector.value = to + " → " + from;
+    }
+    if (isReturn(previousRoute) !== reverse) {
+      [byId("start").value, byId("end").value] = [
+        byId("end").value,
+        byId("start").value,
+      ];
+    }
+    previousRoute = selector.value;
+    const origin = (countryPage.dataset.country === "romania") !== reverse;
+    byId("area-title").textContent = origin
+      ? "Localități de plecare"
+      : "Localități de destinație";
+    for (const link of directions)
+      link.setAttribute(
+        "aria-current",
+        String((link.dataset.dir === "retur") === reverse),
+      );
+    byId("result").hidden = true;
+  }
+  function choose(reverse) {
+    const url = new URL(location.href);
+    url.searchParams.set("sens", reverse ? "retur" : "tur");
+    applyDirection(reverse);
+    if (url.protocol !== "file:") history.replaceState(null, "", url);
+  }
+  for (const link of directions)
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      choose(link.dataset.dir === "retur");
+    });
+  selector.addEventListener("change", () => choose(isReturn(selector.value)));
+  applyDirection(new URLSearchParams(location.search).get("sens") === "retur");
 }
+})();
