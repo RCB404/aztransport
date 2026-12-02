@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="AZ Transport">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cercul cu AZ -->
+  <circle cx="80" cy="30" r="22" fill="url(#grad)"/>
+  
+  <!-- Textul AZ (centrat în cerc) -->
+  <text x="80" y="37" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">AZ</text>
+
+  <!-- Textul TRANSPORT -->
+  <text x="80" y="70" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">TRANSPORT</text>
+
+  <!-- Textul Persoane și Colete -->
+  <text x="80" y="85" font-family="Inter, system-ui, sans-serif" font-size="6.5" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1.5">PERSOANE ȘI COLETE</text>
+</svg>
