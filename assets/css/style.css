@@ -1361,6 +1361,8 @@ body.navigation-open {
   border: 1px solid #ffffff50;
 }
 .quick-contact a[data-channel="call"] {
+  /* Reserve the lower-left corner for the Cookiebot privacy button. */
+  margin-left: 64px;
   background: #13609b;
 }
 .quick-contact a[data-channel="whatsapp"],
