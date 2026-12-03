@@ -1411,3 +1411,19 @@ header .logo img {
     flex-shrink: 0;
   }
 }
+
+.contact-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block: var(--s-4);
+}
+.contact-cta .btn {
+  margin: 0;
+}
+.contact-cta [data-channel="whatsapp"] {
+  background: #087346;
+}
+.contact-cta [data-channel="whatsapp"]:hover {
+  background: #09603d;
+}
