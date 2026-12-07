@@ -133,3 +133,22 @@ if (cityDialog)
     )
       cityDialog.close();
   });
+
+for (const directory of document.querySelectorAll("[data-place-directory]")) {
+  const search = directory.querySelector("[data-place-search]");
+  const places = [...directory.querySelectorAll("[data-town]")];
+  const counties = [...directory.querySelectorAll(".county")];
+  const normalizePlace = (value) =>
+    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("ro").trim();
+  search.addEventListener("input", () => {
+    const query = normalizePlace(search.value);
+    for (const place of places) {
+      place.hidden = !normalizePlace(place.dataset.town).includes(query);
+    }
+    for (const county of counties) {
+      county.hidden = ![...county.querySelectorAll("[data-town]")].some(place => !place.hidden);
+      county.open = query.length > 0 && !county.hidden;
+    }
+    directory.querySelector("[data-place-empty]").hidden = places.some(place => !place.hidden);
+  });
+}
