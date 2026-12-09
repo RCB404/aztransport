@@ -257,20 +257,13 @@
         </div>
         <form>
           <input type="hidden" id="sens" value="Austria → România" />
-          <div class="pair">
-            <label
-              >Plecare din Austria<input
-                id="start"
-                required
-                maxlength="120"
-                placeholder="Localitate sau cod poștal" /></label
-            ><label
-              >Sosire în România<input
-                id="end"
-                required
-                maxlength="120"
-                placeholder="Localitate sau cod poștal"
-            /></label>
+          <div class="pair postal-pair">
+            <label>Oraș / localitate de plecare<input id="start" required maxlength="120" placeholder="Localitate" /></label>
+            <label>Cod poștal de plecare (obligatoriu)<input id="start-postal" required type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 cifre" /></label>
+          </div>
+          <div class="pair postal-pair">
+            <label>Oraș / localitate de destinație<input id="end" required maxlength="120" placeholder="Localitate" /></label>
+            <label>Cod poștal de destinație (opțional)<input id="end-postal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 cifre" /></label>
           </div>
           <div class="pair">
             <label>Data dorită<input id="date" type="date" required /></label
