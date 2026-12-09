@@ -2,13 +2,21 @@
 <html lang="ro">
   <head>
     <meta charset="utf-8" />
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
-    <script type="text/plain" data-cookieconsent="marketing">
+    <script data-cookieconsent="ignore">
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      gtag('consent','default',{
+        ad_storage:'denied', analytics_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied',
+        functionality_storage:'denied', personalization_storage:'denied',
+        security_storage:'granted', wait_for_update:500
+      });
+      gtag('set','ads_data_redaction',true);
     </script>
-    <script type="text/plain" data-cookieconsent="marketing" async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRMBW86R"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
+    <script data-cookieconsent="ignore">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRMBW86R');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
@@ -134,7 +142,7 @@
               "contactType": "Dispecerat",
               "telephone": "+40770477996",
               "email": "dispecerat@aztransport.com",
-              "url": "https://aztransport.ro/contact.html",
+              "url": "https://aztransport.ro/contact",
               "availableLanguage": "ro"
             }
           }
@@ -178,29 +186,29 @@
             >Rute
           </summary>
           <div class="routes-panel">
-            <a href="../rute/romania-austria.html">România → Austria</a
-            ><a href="../rute/romania-germania.html" aria-current="page"
+            <a href="../rute/romania-austria">România → Austria</a
+            ><a href="../rute/romania-germania" aria-current="page"
               >România → Germania</a
             >
             <hr />
-            <a href="../rute/germania-romania.html">Germania → România</a
-            ><a href="../rute/austria-romania.html">Austria → România</a>
+            <a href="../rute/germania-romania">Germania → România</a
+            ><a href="../rute/austria-romania">Austria → România</a>
           </div>
         </details>
-        <a href="../rute/romania.html">Zone de preluare</a
-        ><a href="../colete.html">Colete</a
-        ><a href="../contact.html">Contact</a>
+        <a href="../rute/romania">Zone de preluare</a
+        ><a href="../colete">Colete</a
+        ><a href="../contact">Contact</a>
         <div class="phone-links">
           <strong>Rute</strong
-          ><a href="../rute/romania-austria.html">România → Austria</a
-          ><a href="../rute/romania-germania.html" aria-current="page"
+          ><a href="../rute/romania-austria">România → Austria</a
+          ><a href="../rute/romania-germania" aria-current="page"
             >România → Germania</a
-          ><a href="../rute/germania-romania.html">Germania → România</a
-          ><a href="../rute/austria-romania.html">Austria → România</a>
+          ><a href="../rute/germania-romania">Germania → România</a
+          ><a href="../rute/austria-romania">Austria → România</a>
           <hr />
-          <a href="../colete.html">Colete</a
-          ><a href="../rute/romania.html">Zone de preluare</a
-          ><a href="../contact.html">Contact</a
+          <a href="../colete">Colete</a
+          ><a href="../rute/romania">Zone de preluare</a
+          ><a href="../contact">Contact</a
           ><a href="../index.html">Acasă</a>
         </div>
       </nav>
@@ -260,12 +268,12 @@
         </div>
       </section>
       <section class="section route-body">
-        <h2>Transport persoane din România spre Germania</h2>
+        <h2 id="preluare-romania">Transport persoane din România spre Germania</h2>
         <h3>Transport persoane Timișoara, Arad și vestul României</h3>
         <p>Preluăm pasageri de la adresă din Timiș, Arad, Caraș-Severin, Hunedoara și Mehedinți, inclusiv din Timișoara, Arad, Reșița și Deva. Nu trebuie să te deplasezi la o autogară: stabilim împreună adresa și ora preluării.</p>
         <h3>Transport persoane din centrul și sudul României</h3>
         <p>Deservim și județele Gorj, Dolj, Olt, Vâlcea, Argeș, Dâmbovița, Sibiu, Cluj, Brașov, Alba și București–Ilfov. Confirmăm disponibilitatea în funcție de localitatea și adresa solicitate.</p>
-        <h3>Transport persoane la adresă în Germania</h3>
+        <h3 id="adresa-la-adresa">Transport persoane la adresă în Germania</h3>
         <p>Indiferent dacă mergi la muncă, în vizită la familie sau te întorci la domiciliul din Germania, ne poți comunica direct adresa de destinație. Acoperim numeroase orașe și localități din următoarele regiuni, în funcție de traseu și disponibilitate.</p>
         <h3>Transport persoane în Bavaria</h3>
         <p>München, Augsburg, Nürnberg, Rosenheim, Traunstein, Dachau, Friedberg, Fürstenfeldbruck, Germering, Gersthofen, Günzburg, Kolbermoor, Königsbrunn și Neu-Ulm.</p>
@@ -277,7 +285,7 @@
         <p>Dortmund, Düsseldorf și Köln, precum și localitățile din apropiere, în funcție de traseu.</p>
         <h3>Transport persoane în Saxonia</h3>
         <p>Dresden și Leipzig. Contactează-ne pentru confirmarea transportului la adresa dorită.</p>
-        <h3>Tarife pentru transport România – Germania</h3>
+        <h3 id="tarife">Tarife pentru transport România – Germania</h3>
         <p>Tarifele pornesc de la 130 € pe persoană, pe sens, cu două bagaje incluse. Prețul final se confirmă în funcție de traseu. Pentru bagaje voluminoase, comunică-ne dimensiunile înainte de rezervare.</p>
       </section>
       <section class="section">
@@ -289,7 +297,7 @@
         </ol>
         <p>Ai și o dată de întoarcere? Spune-ne când ceri oferta, ca să verificăm locurile pentru retur.</p>
         <a class="btn" href="#cerere">Cere preț pentru traseul tău</a>
-        <a class="route-link" href="romania.html#romania">Vezi toate localitățile de preluare</a>
+        <a class="route-link" href="romania#romania">Vezi toate localitățile de preluare</a>
       </section>
       <section class="section booking" id="cerere">
         <div>
@@ -334,7 +342,7 @@
           <button class="btn">Deschide cererea în WhatsApp</button>
           <p class="note">
             Verifică mesajul în WhatsApp și apasă „Trimite”.
-            <a class="privacy-link" href="../confidentialitate.html"
+            <a class="privacy-link" href="../confidentialitate"
               >Despre datele din formular</a
             >.
           </p>
@@ -344,15 +352,15 @@
     <footer>
       <strong>AZ Transport · aztransport.ro</strong>
       <nav aria-label="Meniu de subsol">
-        <a href="../index.html">Acasă</a><a href="romania.html">România</a
-        ><a href="romania-austria.html">Austria</a
-        ><a href="romania-germania.html" aria-current="page">Germania</a
-        ><a href="../colete.html">Colete</a>
+        <a href="../index.html">Acasă</a><a href="romania">România</a
+        ><a href="romania-austria">Austria</a
+        ><a href="romania-germania" aria-current="page">Germania</a
+        ><a href="../colete">Colete</a>
       </nav>
       <div class="policy-links">
-        <a href="../contact.html">Contact</a
-        ><a href="../confidentialitate.html">Confidențialitate</a
-        ><a href="../politica-cookie.html">Cookie-uri</a>
+        <a href="../contact">Contact</a
+        ><a href="../confidentialitate">Confidențialitate</a
+        ><a href="../politica-cookie">Cookie-uri</a>
       </div>
     </footer>
     <div class="quick-contact" aria-label="Contact rapid">
