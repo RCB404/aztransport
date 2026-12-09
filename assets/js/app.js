@@ -152,3 +152,11 @@ for (const directory of document.querySelectorAll("[data-place-directory]")) {
     directory.querySelector("[data-place-empty]").hidden = places.some(place => !place.hidden);
   });
 }
+
+// Keep floating contact shortcuts away from the booking submit button.
+const bookingSubmit = document.querySelector(".booking form button.btn");
+if (bookingSubmit && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle("booking-active", entry.isIntersecting);
+  }, {rootMargin: "0px 0px 80px 0px"}).observe(bookingSubmit);
+}
