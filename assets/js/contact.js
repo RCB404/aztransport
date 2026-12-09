@@ -11,6 +11,11 @@
     ].join("-");
   }
   const isParcel = form.dataset.service === "colete";
+  const place = (id) => {
+    const city = byId(id).value.trim();
+    const postal = byId(id + "-postal")?.value.trim();
+    return postal ? city + " (cod poștal: " + postal + ")" : city;
+  };
   if (isParcel) {
     const route = new URLSearchParams(location.search).get("ruta");
     const names = {
@@ -51,8 +56,8 @@
       : [
           "Solicitare transport persoane",
           "Sens: " + byId("sens").value,
-          "Plecare: " + byId("start").value,
-          "Destinație: " + byId("end").value,
+          "Plecare: " + place("start"),
+          "Destinație: " + place("end"),
           "Data: " + date,
           "Persoane: " + byId("people").value,
         ];
