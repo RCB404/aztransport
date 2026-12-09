@@ -236,11 +236,11 @@
           >
           <div class="pair">
             <label>Oraș / localitate de plecare<input id="start" required maxlength="120" placeholder="Ex. Timișoara" /></label>
-            <label>Cod poștal de plecare (opțional)<input id="start-postal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Ex. 300001" /></label>
+            <label>Cod poștal de plecare (opțional)<input id="start-postal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Ex. 300001" /></label>
           </div>
           <div class="pair">
             <label>Oraș / localitate de destinație<input id="end" required maxlength="120" placeholder="Ex. Stuttgart" /></label>
-            <label>Cod poștal de destinație (opțional)<input id="end-postal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Ex. 70173" /></label>
+            <label>Cod poștal de destinație (obligatoriu)<input id="end-postal" required type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Ex. 70173" /></label>
           </div>
           <div class="pair">
             <label>Data dorită<input id="date" type="date" required /></label
