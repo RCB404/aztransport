@@ -65,8 +65,8 @@
       ? [
           "Solicitare transport colet",
           "Sens: " + byId("sens").value,
-          "Ridicare: " + byId("start").value,
-          "Livrare: " + byId("end").value,
+          "Ridicare: " + place("start"),
+          "Livrare: " + place("end"),
           "Data dorită: " + date,
           "Colete: " + byId("packages").value,
           "Greutate totală: " + byId("weight").value + " kg",
@@ -105,6 +105,9 @@
           byId("start").value,
         ];
       }
+      const a = byId("start-postal"), b = byId("end-postal");
+      if (a && b && isReturn(previousRoute) !== reverse) [a.value, b.value] = [b.value, a.value];
+      updatePostalFields();
       previousRoute = selector.value;
       const origin = (countryPage.dataset.country === "romania") !== reverse;
       byId("area-title").textContent = origin
@@ -131,7 +134,7 @@
       });
     selector.addEventListener("change", () => choose(isReturn(selector.value)));
     applyDirection(
-      new URLSearchParams(location.search).get("sens") === "retur",
+      new URLSearchParams(location.search).has("sens") ? new URLSearchParams(location.search).get("sens") === "retur" : isReturn(selector.value),
     );
   }
 })();
