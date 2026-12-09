@@ -2,13 +2,21 @@
 <html lang="ro">
   <head>
     <meta charset="utf-8" />
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
-    <script type="text/plain" data-cookieconsent="marketing">
+    <script data-cookieconsent="ignore">
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      gtag('consent','default',{
+        ad_storage:'denied', analytics_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied',
+        functionality_storage:'denied', personalization_storage:'denied',
+        security_storage:'granted', wait_for_update:500
+      });
+      gtag('set','ads_data_redaction',true);
     </script>
-    <script type="text/plain" data-cookieconsent="marketing" async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRMBW86R"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
+    <script data-cookieconsent="ignore">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRMBW86R');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
