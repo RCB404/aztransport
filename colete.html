@@ -2,18 +2,26 @@
 <html lang="ro">
   <head>
     <meta charset="utf-8" />
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
-    <script type="text/plain" data-cookieconsent="marketing">
+    <script data-cookieconsent="ignore">
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      gtag('consent','default',{
+        ad_storage:'denied', analytics_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied',
+        functionality_storage:'denied', personalization_storage:'denied',
+        security_storage:'granted', wait_for_update:500
+      });
+      gtag('set','ads_data_redaction',true);
     </script>
-    <script type="text/plain" data-cookieconsent="marketing" async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRMBW86R"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="cd6e9d38-97f8-47e8-aa12-ffd5ada4609f" data-blockingmode="auto" type="text/javascript"></script>
+    <script data-cookieconsent="ignore">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRMBW86R');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
     <title>Transport colete România – Austria și Germania | AZ Transport</title>
-    <link rel="canonical" href="https://aztransport.ro/colete.html" />
+    <link rel="canonical" href="https://aztransport.ro/colete" />
     <meta
       name="description"
       content="Transport de colete între România, Austria și Germania, tur și retur. Cere o ofertă pentru ridicare și livrare la adresă."
@@ -38,7 +46,7 @@
       property="og:description"
       content="Transport de colete între România, Austria și Germania, tur și retur. Cere o ofertă pentru ridicare și livrare la adresă."
     />
-    <meta property="og:url" content="https://aztransport.ro/colete.html" />
+    <meta property="og:url" content="https://aztransport.ro/colete" />
     <meta
       property="og:image"
       content="https://aztransport.ro/assets/img/az-transport-social.jpg"
@@ -71,8 +79,8 @@
         "@graph": [
           {
             "@type": "WebPage",
-            "@id": "https://aztransport.ro/colete.html#pagina",
-            "url": "https://aztransport.ro/colete.html",
+            "@id": "https://aztransport.ro/colete#pagina",
+            "url": "https://aztransport.ro/colete",
             "name": "Transport colete România – Austria și Germania",
             "description": "Transport de colete între România, Austria și Germania, tur și retur. Cere o ofertă pentru ridicare și livrare la adresă.",
             "inLanguage": "ro",
@@ -80,15 +88,15 @@
               "@id": "https://aztransport.ro/#website"
             },
             "breadcrumb": {
-              "@id": "https://aztransport.ro/colete.html#navigare"
+              "@id": "https://aztransport.ro/colete#navigare"
             },
             "mainEntity": {
-              "@id": "https://aztransport.ro/colete.html#serviciu"
+              "@id": "https://aztransport.ro/colete#serviciu"
             }
           },
           {
             "@type": "BreadcrumbList",
-            "@id": "https://aztransport.ro/colete.html#navigare",
+            "@id": "https://aztransport.ro/colete#navigare",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -100,15 +108,15 @@
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Transport colete România – Austria și Germania",
-                "item": "https://aztransport.ro/colete.html"
+                "item": "https://aztransport.ro/colete"
               }
             ]
           },
           {
             "@type": "Service",
-            "@id": "https://aztransport.ro/colete.html#serviciu",
+            "@id": "https://aztransport.ro/colete#serviciu",
             "name": "Transport colete România – Austria și Germania",
-            "url": "https://aztransport.ro/colete.html",
+            "url": "https://aztransport.ro/colete",
             "serviceType": "Transport de colete",
             "description": "Transport de colete între România, Austria și Germania, tur și retur. Cere o ofertă pentru ridicare și livrare la adresă.",
             "provider": {
@@ -128,7 +136,7 @@
               "contactType": "Dispecerat",
               "telephone": "+40770477996",
               "email": "dispecerat@aztransport.com",
-              "url": "https://aztransport.ro/contact.html",
+              "url": "https://aztransport.ro/contact",
               "availableLanguage": "ro"
             }
           }
@@ -172,26 +180,26 @@
             >Rute
           </summary>
           <div class="routes-panel">
-            <a href="rute/romania-austria.html">România → Austria</a
-            ><a href="rute/romania-germania.html">România → Germania</a>
+            <a href="rute/romania-austria">România → Austria</a
+            ><a href="rute/romania-germania">România → Germania</a>
             <hr />
-            <a href="rute/germania-romania.html">Germania → România</a
-            ><a href="rute/austria-romania.html">Austria → România</a>
+            <a href="rute/germania-romania">Germania → România</a
+            ><a href="rute/austria-romania">Austria → România</a>
           </div>
         </details>
-        <a href="rute/romania.html">Zone de preluare</a
-        ><a href="colete.html" aria-current="page">Colete</a
-        ><a href="contact.html">Contact</a>
+        <a href="rute/romania">Zone de preluare</a
+        ><a href="colete" aria-current="page">Colete</a
+        ><a href="contact">Contact</a>
         <div class="phone-links">
           <strong>Rute</strong
-          ><a href="rute/romania-austria.html">România → Austria</a
-          ><a href="rute/romania-germania.html">România → Germania</a
-          ><a href="rute/germania-romania.html">Germania → România</a
-          ><a href="rute/austria-romania.html">Austria → România</a>
+          ><a href="rute/romania-austria">România → Austria</a
+          ><a href="rute/romania-germania">România → Germania</a
+          ><a href="rute/germania-romania">Germania → România</a
+          ><a href="rute/austria-romania">Austria → România</a>
           <hr />
-          <a href="colete.html" aria-current="page">Colete</a
-          ><a href="rute/romania.html">Zone de preluare</a
-          ><a href="contact.html">Contact</a><a href="index.html">Acasă</a>
+          <a href="colete" aria-current="page">Colete</a
+          ><a href="rute/romania">Zone de preluare</a
+          ><a href="contact">Contact</a><a href="index.html">Acasă</a>
         </div>
       </nav>
       <a class="navcta" href="#cerere">Cere o ofertă</a>
@@ -302,7 +310,7 @@
           ><button class="btn">Deschide cererea în WhatsApp</button>
           <p class="note">
             Verifică mesajul în WhatsApp și apasă „Trimite”.
-            <a class="privacy-link" href="confidentialitate.html"
+            <a class="privacy-link" href="confidentialitate"
               >Despre datele din formular</a
             >.
           </p>
@@ -312,15 +320,15 @@
     <footer>
       <strong>AZ Transport · aztransport.ro</strong>
       <nav aria-label="Meniu de subsol">
-        <a href="index.html">Acasă</a><a href="rute/romania.html">România</a
-        ><a href="rute/romania-austria.html">Austria</a
-        ><a href="rute/romania-germania.html">Germania</a
-        ><a href="colete.html" aria-current="page">Colete</a>
+        <a href="index.html">Acasă</a><a href="rute/romania">România</a
+        ><a href="rute/romania-austria">Austria</a
+        ><a href="rute/romania-germania">Germania</a
+        ><a href="colete" aria-current="page">Colete</a>
       </nav>
       <div class="policy-links">
-        <a href="contact.html">Contact</a
-        ><a href="confidentialitate.html">Confidențialitate</a
-        ><a href="politica-cookie.html">Cookie-uri</a>
+        <a href="contact">Contact</a
+        ><a href="confidentialitate">Confidențialitate</a
+        ><a href="politica-cookie">Cookie-uri</a>
       </div>
     </footer>
     <div class="quick-contact" aria-label="Contact rapid">
