@@ -254,20 +254,13 @@
               <option>Austria → România</option>
             </select></label
           >
-          <div class="pair">
-            <label
-              >Localitatea de ridicare<input
-                id="start"
-                required
-                maxlength="120"
-                placeholder="Localitate sau cod poștal" /></label
-            ><label
-              >Localitatea de livrare<input
-                id="end"
-                required
-                maxlength="120"
-                placeholder="Localitate sau cod poștal"
-            /></label>
+          <div class="pair postal-pair">
+            <label>Localitate de ridicare<input id="start" required maxlength="120" placeholder="Localitate" /></label>
+            <label>Cod poștal de plecare (opțional)<input id="start-postal" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 cifre" /></label>
+          </div>
+          <div class="pair postal-pair">
+            <label>Localitate de livrare<input id="end" required maxlength="120" placeholder="Localitate" /></label>
+            <label>Cod poștal de destinație (obligatoriu)<input id="end-postal" required type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="5 cifre" /></label>
           </div>
           <div class="pair">
             <label
