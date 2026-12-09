@@ -5,7 +5,7 @@ if (cityDialog) {
     if (!city) return;
     const town = city.dataset.town;
     const nation = city.dataset.nation;
-    const selected = document.getElementById("sens").value;
+    const selected = document.getElementById("sens")?.value || "România → Germania";
     const returning = selected.endsWith("→ România");
     const route =
       nation === "România"
@@ -100,7 +100,7 @@ if (journey) {
 
 const header = document.querySelector("header");
 function updateHeader() {
-  header.classList.toggle("is-scrolled", scrollY > 8);
+  header?.classList.toggle("is-scrolled", scrollY > 8);
 }
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
