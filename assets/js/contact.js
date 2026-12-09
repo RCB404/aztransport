@@ -1,5 +1,6 @@
 (() => {
   const form = document.querySelector(".booking form");
+  if (!form) return;
   const byId = (id) => document.getElementById(id);
   function setMinimumDate() {
     const now = new Date();
