@@ -31,9 +31,29 @@
       if (slug === route) option.selected = true;
     }
   }
+  function updatePostalFields() {
+    const countries = byId("sens").value.split(" → ");
+    ["start", "end"].forEach((id, index) => {
+      const field = byId(id + "-postal");
+      if (!field) return;
+      const country = countries[index];
+      const digits = {"România": 6, "Germania": 5, "Austria": 4}[country];
+      if (!digits) return;
+      field.required = country !== "România";
+      field.pattern = "[0-9]{" + digits + "}";
+      field.maxLength = digits;
+      field.placeholder = digits + " cifre";
+      const label = field.closest("label");
+      if (label && label.firstChild && label.firstChild.nodeType === 3)
+        label.firstChild.textContent = "Cod poștal " + (id === "start" ? "de plecare" : "de destinație") + (field.required ? " (obligatoriu)" : " (opțional)");
+    });
+  }
+  byId("sens").addEventListener("change", updatePostalFields);
+  updatePostalFields();
   setMinimumDate();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    updatePostalFields();
     setMinimumDate();
     for (const id of isParcel
       ? ["start", "end", "size", "contents"]
