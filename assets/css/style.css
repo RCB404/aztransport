@@ -1509,3 +1509,18 @@ header .logo img {
   .county-grid, .return-links { grid-template-columns: 1fr; }
   .route-refresh .section { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 }
+
+/* Contact page and booking spacing */
+.contact-status { width: min(calc(100% - 32px), 1120px); margin-inline: auto; margin-block: 24px 32px; padding: clamp(20px, 4vw, 32px); }
+.contact-status h2 { margin: 0 0 12px; }
+.contact-status + .route-body { padding-block: 24px 40px; }
+.contact-status + .route-body h2 { margin-bottom: 24px; }
+.contact-status + .route-body h3 { margin-top: 28px; margin-bottom: 12px; }
+.contact-status + .route-body p { margin-bottom: 16px; }
+.contact-status + .route-body a { display: inline-block; margin-bottom: 12px; }
+.booking .postal-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+@media (max-width: 560px) {
+  .booking .postal-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .booking form { padding: 20px; }
+  body.booking-active .quick-contact { visibility: hidden; }
+}
