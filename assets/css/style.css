@@ -1522,5 +1522,5 @@ header .logo img {
 @media (max-width: 560px) {
   .booking .postal-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .booking form { padding: 20px; }
-  body.booking-active .quick-contact { visibility: hidden; }
+
 }
